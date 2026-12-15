@@ -30,6 +30,8 @@ The same methods are available on both clients.
 | `Health` | Readiness and freshness of the host sample |
 | `Stats` | Latest CPU, memory and bandwidth sample |
 | `Info` | Host inventory |
+| `StartMaintenance` | Submit a typed geodata, Xray binary or Main Node upgrade request under an immutable ID |
+| `Maintenance` | Read the saved request and outcome by ID |
 | `Engines` | Installed versions and observed engine status |
 | `GeoIPBlock` | Applied destination policy for each selected interface |
 | `GeoIPStatus` | Live destination policy for each selected interface |

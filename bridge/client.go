@@ -22,6 +22,7 @@ type Client struct {
 	http  *http.Client
 	grpc  nodev1.HostClient
 	geoIP nodev1.GeoIPClient
+	maint nodev1.MaintenanceClient
 }
 
 // New prepares an HTTP client for the private Unix socket.
@@ -47,7 +48,10 @@ func NewGRPC(connection grpc.ClientConnInterface) (*Client, error) {
 	if connection == nil {
 		return nil, errors.New("gRPC connection is required")
 	}
-	return &Client{grpc: nodev1.NewHostClient(connection), geoIP: nodev1.NewGeoIPClient(connection)}, nil
+	return &Client{
+		grpc: nodev1.NewHostClient(connection), geoIP: nodev1.NewGeoIPClient(connection),
+		maint: nodev1.NewMaintenanceClient(connection),
+	}, nil
 }
 
 // CloseIdleConnections releases HTTP idle sockets. The caller owns the gRPC connection.

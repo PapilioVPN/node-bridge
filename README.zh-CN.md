@@ -15,10 +15,10 @@
 
 ## 安装
 
-将库添加到使用 Go 1.26.12 或更高版本的模块中。使用私有套接字启动 [主节点 v2.0.0](https://github.com/PapilioVPN/node/releases/tag/v2.0.0)。
+将库添加到使用 Go 1.26.12 或更高版本的模块中。使用私有套接字启动 [主节点 v2.1.0](https://github.com/PapilioVPN/node/releases/tag/v2.1.0)。
 
 ```sh
-go get github.com/PapilioVPN/node-bridge/bridge@v1.0.0
+go get github.com/PapilioVPN/node-bridge/bridge@v1.1.0
 ```
 
 ## 用法示例

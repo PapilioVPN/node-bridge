@@ -38,7 +38,12 @@ func TestPackagedNode(t *testing.T) {
 	httpSocket, grpcSocket := filepath.Join(dir, "host.sock"), filepath.Join(dir, "grpc.sock")
 	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, binary, "-socket", httpSocket, "-grpc-socket", grpcSocket, "-engine-dir", dir, "-geoip-dir", dir)
+	maintDir := filepath.Join(dir, "maint")
+	if output, err := exec.CommandContext(ctx, binary, "maint", "-dir", maintDir, "prepare").CombinedOutput(); err != nil {
+		t.Fatalf("prepare maintenance: %v: %s", err, output)
+	}
+	cmd := exec.CommandContext(ctx, binary, "-socket", httpSocket, "-grpc-socket", grpcSocket,
+		"-engine-dir", dir, "-geoip-dir", dir, "-maint-dir", maintDir)
 	cmd.WaitDelay = 2 * time.Second
 	cmd.Stderr = os.Stderr
 	if err := cmd.Start(); err != nil {
@@ -91,6 +96,36 @@ func TestPackagedNode(t *testing.T) {
 			t.Fatalf("engine observations: %+v, %v", engines, err)
 		}
 	}
+	t.Run("maintenance operation is shared across transports", func(t *testing.T) {
+		req := bridge.MaintRequest{ID: strings.Repeat("a", 32), Kind: bridge.UpdateXray, Binary: strings.Repeat("b", 64)}
+		op, err := httpClient.StartMaintenance(ctx, req)
+		if err != nil || op.Request != req || op.State != bridge.MaintQueued {
+			t.Fatalf("submit over HTTP: %+v, %v", op, err)
+		}
+		again, err := rpcClient.StartMaintenance(ctx, req)
+		if err != nil || !reflect.DeepEqual(op, again) {
+			t.Fatalf("replay over gRPC: %+v, %v", again, err)
+		}
+		conflict := req
+		conflict.Binary = strings.Repeat("c", 64)
+		if _, err := rpcClient.StartMaintenance(ctx, conflict); status.Code(err) != codes.AlreadyExists {
+			t.Fatalf("changed request under the same ID: %v", err)
+		}
+		if output, err := exec.CommandContext(ctx, binary, "maint", "-dir", maintDir, "-engine-dir", dir, "run").CombinedOutput(); err != nil {
+			t.Fatalf("execute maintenance fixture: %v: %s", err, output)
+		}
+		for _, path := range []struct {
+			name   string
+			client *bridge.Client
+		}{{"HTTP", httpClient}, {"gRPC", rpcClient}} {
+			t.Run(path.name, func(t *testing.T) {
+				done, err := path.client.Maintenance(ctx, req.ID)
+				if err != nil || done.State != bridge.MaintFailed || done.Error != "apply_failed" {
+					t.Fatalf("read failed operation: %+v, %v", done, err)
+				}
+			})
+		}
+	})
 
 	interfaces := []string{"pwg0", "ptun0"}
 	for _, args := range [][]string{{"link", "add", interfaces[0], "type", "wireguard"}, {"tuntap", "add", "dev", interfaces[1], "mode", "tun"}} {

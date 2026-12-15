@@ -12,6 +12,7 @@ for asset in "$archive" "$archive.sha256"; do
   curl --fail --silent --show-error --location --retry 4 "$release/$asset" --output "$asset"
 done
 sha256sum --strict -c "$archive.sha256"
-tar -xzf "$archive" papiliovpn-node host.proto
+tar -xzf "$archive" papiliovpn-node host.proto maint.proto
 test "$(./papiliovpn-node -version)" = "$version"
 cmp host.proto "$repo/internal/grpcapi/nodev1/host.proto"
+cmp maint.proto "$repo/internal/grpcapi/nodev1/maint.proto"

@@ -15,10 +15,10 @@
 
 ## Установка
 
-Добавьте библиотеку в модуль с Go 1.26.12 или новее. Запустите [Main Node v2.0.0](https://github.com/PapilioVPN/node/releases/tag/v2.0.0) с его закрытыми сокетами.
+Добавьте библиотеку в модуль с Go 1.26.12 или новее. Запустите [Main Node v2.1.0](https://github.com/PapilioVPN/node/releases/tag/v2.1.0) с его закрытыми сокетами.
 
 ```sh
-go get github.com/PapilioVPN/node-bridge/bridge@v1.0.0
+go get github.com/PapilioVPN/node-bridge/bridge@v1.1.0
 ```
 
 ## Пример использования

@@ -15,10 +15,10 @@
 
 ## Installation
 
-Add the library to a Go 1.26.12 or newer module. Run [Main Node v2.0.0](https://github.com/PapilioVPN/node/releases/tag/v2.0.0) with its private sockets.
+Add the library to a Go 1.26.12 or newer module. Run [Main Node v2.1.0](https://github.com/PapilioVPN/node/releases/tag/v2.1.0) with its private sockets.
 
 ```sh
-go get github.com/PapilioVPN/node-bridge/bridge@v1.0.0
+go get github.com/PapilioVPN/node-bridge/bridge@v1.1.0
 ```
 
 ## Usage Example
