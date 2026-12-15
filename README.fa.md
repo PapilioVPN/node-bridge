@@ -15,7 +15,7 @@
 
 ## نصب
 
-کتابخانه را در ماژولی با Go نسخهٔ ۱٫۲۷٫۳ یا جدیدتر اضافه کنید. [نود اصلی نسخهٔ ۲٫۰٫۰](https://github.com/PapilioVPN/node/releases/tag/v2.0.0) را با سوکت‌های خصوصی‌اش اجرا کنید.
+کتابخانه را در ماژولی با Go نسخهٔ ۱٫۲۶٫۱۲ یا جدیدتر اضافه کنید. [نود اصلی نسخهٔ ۲٫۰٫۰](https://github.com/PapilioVPN/node/releases/tag/v2.0.0) را با سوکت‌های خصوصی‌اش اجرا کنید.
 
 ```sh
 go get github.com/PapilioVPN/node-bridge/bridge@v1.0.0

@@ -1,6 +1,6 @@
 module github.com/PapilioVPN/node-bridge
 
-go 1.27.3
+go 1.26.12
 
 require (
 	google.golang.org/grpc v1.85.0
